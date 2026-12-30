@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>TCDForLife</AssemblyName>
+    <RootNamespace>TCDForLife</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameReference Include="References\\*.dll" />
+    <Reference Include="@(GameReference->'%(Filename)')">
+      <HintPath>%(GameReference.FullPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
