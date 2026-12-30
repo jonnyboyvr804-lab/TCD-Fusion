@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <AssemblyName>TCDForLife</AssemblyName>
+    <RootNamespace>TCDForLife</RootNamespace>
+
+    <OutputPath>bin\\$(Configuration)\\</OutputPath>
+  </PropertyGroup>
+
+  <!-- Add every DLL placed in the References folder as a compile-time reference. -->
+  <ItemGroup>
+    <GameReference Include="References\\*.dll" />
+    <Reference Include="@(GameReference->'%(FullPath)')">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
