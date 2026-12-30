@@ -1,0 +1,58 @@
+name: Build TCD FOR LIFE 2.0
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+  pull_request:
+    branches:
+      - main
+      - master
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build BONELAB Mod
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Check Reference Folder
+        shell: pwsh
+        run: |
+          if (!(Test-Path "References")) {
+            Write-Error "References folder is missing!"
+            exit 1
+          }
+
+          $dlls = Get-ChildItem "References" -Filter "*.dll" -File
+
+          if ($dlls.Count -eq 0) {
+            Write-Error "No reference DLLs found!"
+            exit 1
+          }
+
+          Write-Host "Found $($dlls.Count) reference DLLs."
+
+      - name: Restore Project
+        run: dotnet restore TCDForLife.csproj
+
+      - name: Build TCD FOR LIFE
+        run: dotnet build TCDForLife.csproj --configuration Release --no-restore
+
+      - name: Upload Compiled Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: TCD-FOR-LIFE-2.0
+          path: bin/Release/net8.0/TCDForLife.dll
+          if-no-files-found: error
